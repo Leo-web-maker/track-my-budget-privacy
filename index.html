@@ -58,7 +58,7 @@
             border-top: 1px solid #e9ecef;
             margin: 24px 0;
         }
-        ul {
+        ul, ol {
             margin: 8px 0 12px 24px;
         }
         li { margin-bottom: 4px; }
@@ -82,6 +82,17 @@
             color: #13213E;
         }
         a { color: #2563eb; }
+        /* Riquadro per chi ha ancora la 1.2.0: solo nella pagina web, da togliere con l'Informativa della 1.4 (report_legale_v2.md § 7.5) */
+        .old-version {
+            border: 1px solid #c9d3e3;
+            border-left: 4px solid #13213E;
+            background: #f4f6fa;
+            border-radius: 8px;
+            padding: 14px 16px 4px;
+            margin-bottom: 24px;
+            font-size: 0.95rem;
+        }
+        .old-version ul { margin-top: 4px; }
         @media (max-width: 600px) {
             .container { padding: 20px 16px; margin-top: 12px; }
             h1 { font-size: 1.5rem; }
@@ -95,62 +106,86 @@
 
 <h1>Informativa sulla Privacy</h1>
 <p class="subtitle"><strong>Ai sensi degli artt. 13 e 14 del Regolamento UE 2016/679 (GDPR) e del D.Lgs. 196/2003 (Codice Privacy)</strong></p>
-<p class="update-date"><strong>Ultimo aggiornamento</strong>: 27 marzo 2026</p>
-
+<p class="update-date"><strong>Ultimo aggiornamento</strong>: 3 dicembre 2026<br><strong>Versione dell'app</strong>: 1.3.0</p>
+<div class="old-version" role="note" aria-label="Per chi ha ancora la versione 1.2.0">
+    <p><strong>Hai ancora la versione 1.2.0 o una precedente?</strong> Questa Informativa descrive la versione 1.3.0. Finché non aggiorni l'app, per te cambia questo:</p>
+    <ul>
+        <li>«Versa» e «Ritira» negli obiettivi creano ancora un movimento. Non ci sono la copia nascosta (§ 3.2) né il messaggio «Novità negli obiettivi».</li>
+        <li>Il pulsante per eliminare i dati si chiama «Elimina tutte le transazioni». Chiede l'impronta se il telefono ne ha una registrata, altrimenti solo una conferma. Non cancella i file esportati: per toglierli, cancella la cache dell'app dalle impostazioni di Android.</li>
+        <li>L'interruttore si chiama «Sblocco biometrico» e il menu «Informazioni e Legale».</li>
+    </ul>
+    <p>Il resto vale anche per te: i dati restano sul telefono, nel database cifrato, e l'app non usa Internet.</p>
+</div>
 <hr>
-
+<h2>Novità di questa versione</h2>
+<ul>
+    <li><strong>Obiettivi di risparmio.</strong> «Versa» e «Ritira» non creano più movimenti: cambiano solo i soldi messi da parte.</li>
+    <li><strong>Copia dei vecchi versamenti.</strong> Se aggiorni da una versione precedente, l'app toglie dall'elenco i vecchi movimenti degli obiettivi. Prima ne salva una copia nascosta, nel database cifrato (§ 3.2).</li>
+    <li><strong>File esportati.</strong> Restano nella memoria dell'app finché Android non libera spazio o finché usi «Elimina movimenti, obiettivi e limiti» (§ 6.7).</li>
+    <li><strong>Conferma prima di eliminare i dati.</strong> L'app chiede l'impronta o il codice del telefono, oppure il PIN dell'app (§ 6.4).</li>
+    <li>Nessun dato nuovo lascia il telefono. L'app continua a non usare Internet.</li>
+</ul>
+<hr>
 <h2>1. Titolare del Trattamento</h2>
 <p>Il Titolare del trattamento dei dati personali è:</p>
 <p><strong>Leonardo Ramadori</strong><br>E-mail: trackmybudget@outlook.com</p>
 <p>(di seguito, il "<strong>Titolare</strong>")</p>
 <p><em>Il Titolare è una persona fisica, sviluppatore indipendente. L'app è offerta gratuitamente, senza pubblicità e senza scopo di lucro.</em></p>
-
 <hr>
-
 <h2>2. Responsabile della Protezione dei Dati (DPO)</h2>
 <p>Ai sensi dell'art. 37 del Regolamento UE 2016/679, la nomina di un DPO <strong>non è obbligatoria</strong> per il Titolare, in quanto:</p>
 <ul>
     <li>Il Titolare è una persona fisica senza dipendenti</li>
     <li>L'app non effettua monitoraggio regolare e sistematico su larga scala</li>
     <li>L'app non tratta categorie particolari di dati su larga scala</li>
-    <li>Tutti i dati sono trattati esclusivamente in locale sul dispositivo dell'utente</li>
+    <li>Tutti i dati sono trattati esclusivamente in locale, sul tuo dispositivo</li>
 </ul>
-
 <hr>
-
 <h2>3. Categorie di Dati Personali Trattati</h2>
-<p>L'app "Track My Budget" tratta le seguenti categorie di dati personali:</p>
-
-<h3>3.1 Dati finanziari inseriti dall'utente</h3>
+<p>I dati li inserisci tu, a mano. L'app non li prende dalla banca né da altre app.</p>
+<h3>3.1 Dati finanziari che inserisci</h3>
 <ul>
-    <li><strong>Transazioni</strong>: importi, descrizioni, date, note, tipo (entrata/uscita)</li>
-    <li><strong>Categorie personalizzate</strong>: nomi, icone, colori</li>
-    <li><strong>Budget e limiti di spesa</strong>: importi limite, periodi di riferimento</li>
-    <li><strong>Obiettivi di risparmio</strong>: nomi, importi target, importi correnti, scadenze</li>
-    <li><strong>Transazioni ricorrenti</strong>: importi, frequenze, date di inizio/fine</li>
+    <li><strong>Movimenti</strong>: importo, tipo (uscita, entrata o trasferimento fra i tuoi conti), data, categoria, conto, nota e descrizione. Sono compresi i movimenti con una data futura, segnati «Pianificato».</li>
+    <li><strong>Conti</strong>: nome, icona, colore, «Saldo di partenza», ordine e stato (attivo o archiviato).</li>
+    <li><strong>Categorie e sotto-categorie</strong>: nome, icona, colore, tipo (uscita o entrata).</li>
+    <li><strong>Limiti di spesa</strong>: importo, periodo (settimana, mese o anno), categoria o «Tutte le spese», conto.</li>
+    <li><strong>Obiettivi di risparmio</strong>: nome, icona, colore, «Importo da raggiungere», soldi messi da parte, scadenza. Se lo attivi, anche il versamento automatico: importo mensile e giorno del mese.</li>
+    <li><strong>Movimenti ricorrenti</strong>: importo, tipo, categoria, conto (e conto di arrivo per i trasferimenti), nota, frequenza (ogni giorno, settimana, mese o anno), giorno, data di inizio e di fine.</li>
 </ul>
-
-<h3>3.2 Dati di sicurezza</h3>
+<h3>3.2 Copia dei vecchi versamenti agli obiettivi (dalla versione 1.3.0)</h3>
+<p>Fino alla versione 1.2.1, «Versa» e «Ritira» creavano un movimento: «Versamento Obiettivo», «Prelievo da Obiettivo» o «Versamento Automatico». Dalla versione 1.3.0 gli obiettivi non sono più movimenti: «Versa» e «Ritira» cambiano solo i soldi messi da parte.</p>
+<p>Quando aggiorni l'app da una versione precedente, l'app toglie quei vecchi movimenti dall'elenco dei movimenti. <strong>Prima di toglierli, ne salva una copia</strong> in una tabella nascosta del database cifrato. La copia ha gli stessi dati del movimento: importo, tipo, data, categoria, conto, nota e descrizione.</p>
 <ul>
-    <li><strong>PIN di accesso</strong>: memorizzato esclusivamente in forma di hash crittografico (PBKDF2WithHmacSHA256, 100.000 iterazioni) &mdash; il PIN in chiaro non è mai conservato</li>
-    <li><strong>Preferenza di autenticazione biometrica</strong>: solo lo stato di attivazione (sì/no). I dati biometrici (impronta digitale, riconoscimento facciale) sono gestiti esclusivamente dal sistema operativo Android e non sono mai accessibili all'app</li>
+    <li><strong>A cosa serve.</strong> Solo a rimediare a un errore. Se la conversione avesse tolto per sbaglio un tuo movimento, un aggiornamento successivo potrà rimetterlo.</li>
+    <li><strong>Dove si vede.</strong> Da nessuna parte. Non entra nei totali, nei grafici né nei file esportati.</li>
+    <li><strong>Quando si cancella.</strong> Con «Elimina movimenti, obiettivi e limiti», cancellando i dati dell'app dalle impostazioni di Android o disinstallando l'app. Resta anche se elimini un singolo obiettivo.</li>
+    <li><strong>Per quanto tempo.</strong> Il Titolare prevede di togliere la copia con la versione 1.4, se nessuno segnala problemi. Quando succede, questa Informativa viene aggiornata.</li>
+    <li><strong>Chi la ha.</strong> Solo chi ha aggiornato l'app e aveva usato «Versa», «Ritira» o il versamento automatico. Per gli altri la copia è vuota.</li>
 </ul>
-
-<h3>3.3 Dati di preferenze</h3>
+<h3>3.3 Dati di sicurezza</h3>
 <ul>
-    <li>Codice valuta selezionato (es. EUR)</li>
-    <li>Configurazione del periodo finanziario (giorno di inizio mese/settimana/anno)</li>
-    <li>Preferenza tema grafico (chiaro/scuro/sistema)</li>
+    <li><strong>PIN dell'app</strong>: salvato solo come hash crittografico (PBKDF2WithHmacSHA256, 100.000 iterazioni). Il PIN in chiaro non viene mai conservato.</li>
+    <li><strong>Tentativi di PIN sbagliati</strong>: quanti sono e l'ora dell'ultimo. Servono per il blocco a tempo (§ 6.2).</li>
+    <li><strong>«Sblocco con l'impronta»</strong>: solo se è acceso o spento. Impronta e volto restano nel sistema Android: l'app non li vede mai.</li>
+    <li><strong>Conferma prima di eliminare i dati</strong>: l'app riceve dal telefono solo l'esito, riuscito o no. Non vede e non salva né l'impronta né il codice di sblocco del telefono.</li>
 </ul>
-
-<h3>3.4 Dati derivati (generati dall'app)</h3>
+<h3>3.4 Impostazioni e messaggi dell'app</h3>
 <ul>
-    <li>Statistiche di spesa e trend</li>
-    <li>Analisi per categoria</li>
-    <li>File di export (CSV/PDF) generati su richiesta dell'utente</li>
+    <li>Valuta (per esempio EUR).</li>
+    <li>Primo giorno del mese e le altre impostazioni del periodo.</li>
+    <li>Tema: Chiaro, Scuro o Auto.</li>
+    <li>Segni tecnici, per esempio se hai già visto la presentazione o se la conversione degli obiettivi è già stata fatta.</li>
+    <li><strong>Messaggio «Novità negli obiettivi»</strong>: compare una volta sola, dopo l'aggiornamento, se la conversione ha cambiato i tuoi saldi. L'app salva due importi: di quanto cambiano il «Saldo totale» e il «Saldo spendibile». Li cancella quando tocchi «Ho capito» o usi «Elimina movimenti, obiettivi e limiti».</li>
 </ul>
-
-<h3>3.5 Dati NON raccolti</h3>
+<p>Queste impostazioni sono in un file nella memoria privata dell'app. Questo file <strong>non è cifrato</strong> (§ 6.5).</p>
+<h3>3.5 Dati calcolati dall'app</h3>
+<ul>
+    <li>Statistiche, grafici e andamento delle spese.</li>
+    <li>Saldi: «Saldo totale» e «Saldo spendibile» (il saldo meno i soldi messi da parte).</li>
+    <li>Avvisi dei limiti di spesa: sono messaggi dentro l'app, non notifiche del telefono.</li>
+    <li>File esportati (CSV o PDF), creati solo quando li chiedi tu (§ 6.7).</li>
+</ul>
+<h3>3.6 Dati NON raccolti</h3>
 <p>L'app <strong>non raccoglie</strong>:</p>
 <ul>
     <li>Dati di geolocalizzazione</li>
@@ -162,186 +197,177 @@
     <li>Dati provenienti da conti bancari o carte di pagamento</li>
     <li>Dati comunicati a server esterni</li>
 </ul>
-
+<p>L'app non invia notifiche.</p>
 <hr>
-
 <h2>4. Finalità e Base Giuridica del Trattamento</h2>
 <table>
-    <thead>
-        <tr><th>Finalità</th><th>Base giuridica</th><th>Dettaglio</th></tr>
-    </thead>
-    <tbody>
-        <tr><td>Registrazione e visualizzazione delle transazioni finanziarie</td><td>Art. 6(1)(b) GDPR &mdash; esecuzione del contratto</td><td>Funzionalità principale dell'app, necessaria per fornire il servizio</td></tr>
-        <tr><td>Gestione di categorie, budget e obiettivi di risparmio</td><td>Art. 6(1)(b) GDPR &mdash; esecuzione del contratto</td><td>Funzionalità core dell'app</td></tr>
-        <tr><td>Generazione automatica di transazioni ricorrenti</td><td>Art. 6(1)(b) GDPR &mdash; esecuzione del contratto</td><td>Servizio configurato e richiesto dall'utente</td></tr>
-        <tr><td>Produzione di statistiche e analisi di spesa</td><td>Art. 6(1)(b) GDPR &mdash; esecuzione del contratto</td><td>Funzionalità analitica dell'app</td></tr>
-        <tr><td>Export dei dati in formato CSV/PDF</td><td>Art. 6(1)(b) GDPR &mdash; esecuzione del contratto</td><td>Portabilità dei dati su richiesta dell'utente</td></tr>
-        <tr><td>Protezione dell'accesso all'app tramite PIN</td><td>Art. 6(1)(f) GDPR &mdash; legittimo interesse</td><td>Sicurezza dei dati finanziari dell'utente</td></tr>
-        <tr><td>Autenticazione biometrica</td><td>Art. 6(1)(a) GDPR &mdash; consenso</td><td>Funzionalità facoltativa attivabile dall'utente</td></tr>
-        <tr><td>Memorizzazione delle preferenze dell'app</td><td>Art. 6(1)(b) GDPR &mdash; esecuzione del contratto</td><td>Personalizzazione del servizio</td></tr>
-    </tbody>
+    <tr><th>Finalità</th><th>Base giuridica</th><th>Dettaglio</th></tr>
+    <tr><td>Registrare e mostrare movimenti, conti e trasferimenti</td><td>Art. 6(1)(b) GDPR -- esecuzione del contratto</td><td>Funzione principale dell'app</td></tr>
+    <tr><td>Gestire categorie, limiti di spesa e obiettivi di risparmio</td><td>Art. 6(1)(b) GDPR -- esecuzione del contratto</td><td>Funzione principale dell'app</td></tr>
+    <tr><td>Creare i movimenti ricorrenti e fare i versamenti automatici agli obiettivi</td><td>Art. 6(1)(b) GDPR -- esecuzione del contratto</td><td>Lo chiedi tu quando li imposti</td></tr>
+    <tr><td>Statistiche, saldi e avvisi dei limiti di spesa</td><td>Art. 6(1)(b) GDPR -- esecuzione del contratto</td><td>Funzione principale dell'app</td></tr>
+    <tr><td>Esportare i movimenti in CSV o PDF</td><td>Art. 6(1)(b) GDPR -- esecuzione del contratto</td><td>Solo su tua richiesta</td></tr>
+    <tr><td>Messaggio «Novità negli obiettivi»</td><td>Art. 6(1)(b) GDPR -- esecuzione del contratto</td><td>Spiegarti come cambiano i saldi dopo l'aggiornamento</td></tr>
+    <tr><td>Copia dei vecchi versamenti agli obiettivi (§ 3.2)</td><td>Art. 6(1)(f) GDPR -- legittimo interesse</td><td>Non perdere dati se la conversione sbaglia. La copia resta cifrata sul tuo telefono, nascosta e a tempo</td></tr>
+    <tr><td>Proteggere l'accesso all'app con il PIN</td><td>Art. 6(1)(f) GDPR -- legittimo interesse</td><td>Sicurezza dei tuoi dati finanziari</td></tr>
+    <tr><td>«Sblocco con l'impronta»</td><td>Art. 6(1)(a) GDPR -- consenso</td><td>Facoltativo: lo accendi tu</td></tr>
+    <tr><td>Conferma prima di eliminare i dati (§ 6.4)</td><td>Art. 6(1)(f) GDPR -- legittimo interesse</td><td>Evitare che un'altra persona cancelli i tuoi dati</td></tr>
+    <tr><td>Memorizzare le impostazioni dell'app</td><td>Art. 6(1)(b) GDPR -- esecuzione del contratto</td><td>Personalizzazione del servizio</td></tr>
 </table>
-
 <hr>
-
 <h2>5. Modalità di Trattamento</h2>
-
 <h3>5.1 Trattamento locale</h3>
-<p>Tutti i dati personali sono trattati <strong>esclusivamente in locale sul dispositivo dell'utente</strong>. L'app non trasmette, sincronizza o memorizza dati su server remoti, servizi cloud o infrastrutture di terze parti.</p>
-
-<h3>5.2 Trattamento automatizzato</h3>
-<p>L'app esegue un processo automatizzato giornaliero tramite Android WorkManager per la <strong>generazione di transazioni da template ricorrenti</strong>. Questo trattamento:</p>
+<p>Tutti i dati personali sono trattati <strong>solo sul tuo dispositivo</strong>. L'app non trasmette, non sincronizza e non salva dati su server remoti, servizi cloud o sistemi di terze parti. Questo vale anche per la copia dei vecchi versamenti agli obiettivi e per i file esportati.</p>
+<h3>5.2 Operazioni automatiche</h3>
+<p>L'app fa da sola alcune operazioni, sempre sul dispositivo:</p>
 <ul>
-    <li>Opera esclusivamente in locale sul dispositivo</li>
-    <li>Non comporta profilazione ai sensi dell'art. 22 GDPR</li>
-    <li>Non produce decisioni automatizzate con effetti giuridici sull'utente</li>
+    <li><strong>Una volta al giorno</strong> (con Android WorkManager): crea i movimenti ricorrenti e fa i versamenti automatici agli obiettivi. Il versamento automatico aumenta solo i soldi messi da parte: non crea movimenti.</li>
+    <li><strong>Quando apri l'app</strong>: fa i versamenti automatici rimasti indietro.</li>
+    <li><strong>Una volta sola, dopo l'aggiornamento da una versione precedente alla 1.3.0</strong>: converte i vecchi versamenti agli obiettivi e ne salva la copia (§ 3.2).</li>
 </ul>
-
-<h3>5.3 Assenza di profilazione</h3>
-<p>L'app non effettua profilazione dell'utente ai sensi dell'art. 4(4) GDPR. Le statistiche e analisi prodotte hanno finalità puramente informativa e organizzativa per l'utente stesso.</p>
-
-<hr>
-
-<h2>6. Misure di Sicurezza</h2>
-<p>Il Titolare ha implementato le seguenti misure tecniche di sicurezza ai sensi dell'art. 32 GDPR:</p>
-
-<h3>6.1 Cifratura del database</h3>
-<p>Il database dell'app è cifrato con <strong>SQLCipher</strong>, una estensione di SQLite che implementa cifratura AES-256. La passphrase del database è:</p>
+<p>Queste operazioni:</p>
 <ul>
-    <li>Generata tramite <code>SecureRandom</code> (32 byte di entropia)</li>
-    <li>Conservata in <code>EncryptedSharedPreferences</code> protette da Android KeyStore</li>
+    <li>Non comportano profilazione ai sensi dell'art. 22 GDPR</li>
+    <li>Non producono decisioni con effetti giuridici su di te</li>
+</ul>
+<h3>5.3 Assenza di profilazione</h3>
+<p>L'app non effettua profilazione ai sensi dell'art. 4(4) GDPR. Statistiche e analisi servono solo a te, per informarti e organizzarti.</p>
+<hr>
+<h2>6. Misure di Sicurezza</h2>
+<p>Il Titolare ha adottato le seguenti misure tecniche di sicurezza ai sensi dell'art. 32 GDPR:</p>
+<h3>6.1 Cifratura del database</h3>
+<p>Il database dell'app è cifrato con <strong>SQLCipher</strong>, un'estensione di SQLite con cifratura AES-256. Nel database cifrato c'è anche la copia dei vecchi versamenti agli obiettivi (§ 3.2). La chiave del database è:</p>
+<ul>
+    <li>Generata in modo casuale (<code>SecureRandom</code>, 32 byte)</li>
+    <li>Conservata in <code>EncryptedSharedPreferences</code>, protette da Android KeyStore</li>
     <li>Cifrata con AES256-GCM</li>
 </ul>
-
 <h3>6.2 Protezione PIN</h3>
-<p>Il PIN di accesso è protetto tramite:</p>
+<p>Il PIN dell'app è protetto così:</p>
 <ul>
     <li><strong>Hash PBKDF2WithHmacSHA256</strong> con 100.000 iterazioni e salt casuale di 16 byte</li>
     <li>Il PIN in chiaro non è mai memorizzato</li>
-    <li><strong>Protezione anti-brute-force</strong>: lockout progressivo dopo 4 tentativi falliti (5, 15, 30, 60 secondi)</li>
+    <li><strong>Blocco a tempo contro i tentativi ripetuti</strong>: dal 4° tentativo sbagliato, attese di 5, 15, 30 e poi 60 secondi</li>
+    <li>I tentativi sbagliati contano allo stesso modo nella schermata di blocco e nella conferma dell'eliminazione dei dati</li>
 </ul>
-
-<h3>6.3 Autenticazione biometrica</h3>
+<h3>6.3 Sblocco con l'impronta</h3>
 <ul>
-    <li>Utilizza <code>BiometricPrompt</code> con livello <strong>BIOMETRIC_STRONG</strong> (hardware-backed)</li>
-    <li>I dati biometrici non sono accessibili all'app</li>
-    <li>Il confronto avviene nel Trusted Execution Environment (TEE) del dispositivo</li>
+    <li>Usa la finestra di sistema di Android (<code>BiometricPrompt</code>)</li>
+    <li>L'interruttore «Sblocco con l'impronta» compare solo se il telefono ha un sensore che Android considera sicuro</li>
+    <li>Il riconoscimento lo fa Android. Su alcuni telefoni può accettare anche il volto</li>
+    <li>L'app riceve solo l'esito: riuscito o no. Impronta e volto non sono mai accessibili all'app</li>
 </ul>
-
-<h3>6.4 Protezione delle preferenze sensibili</h3>
+<h3>6.4 Conferma prima di eliminare i dati</h3>
+<p>Prima di «Elimina movimenti, obiettivi e limiti», l'app mostra quanti dati spariranno. Poi chiede di confermare che sei tu:</p>
 <ul>
-    <li>Le preferenze di sicurezza (PIN hash, stato blocco) sono memorizzate in <code>EncryptedSharedPreferences</code> con cifratura AES256-GCM</li>
-    <li>In caso di indisponibilità del KeyStore, l'app utilizza un'implementazione no-op che non memorizza dati in chiaro</li>
+    <li><strong>Se il telefono ha un blocco schermo</strong> (PIN, sequenza o password, con o senza impronta): si apre la finestra di sistema di Android. Puoi usare l'impronta (o il volto) oppure il codice di sblocco del telefono.</li>
+    <li><strong>Se il telefono non ha un blocco schermo, ma hai acceso il «Blocco PIN» dell'app</strong>: l'app chiede il PIN dell'app.</li>
+    <li><strong>Se non c'è né l'uno né l'altro</strong>: l'app chiede solo di confermare.</li>
 </ul>
-
-<h3>6.5 Assenza di connettività di rete</h3>
+<p>Per proteggere davvero i tuoi dati, imposta un blocco schermo sul telefono oppure accendi il «Blocco PIN» dell'app.</p>
+<h3>6.5 Protezione delle impostazioni</h3>
 <ul>
-    <li>L'app <strong>non dispone del permesso INTERNET</strong>. Il sistema operativo Android impedisce tecnicamente qualsiasi connessione di rete da parte dell'app</li>
-    <li>Non è presente alcun codice di rete (nessuna libreria HTTP, nessun client API)</li>
-    <li>Questo garantisce che <strong>nessun dato possa essere trasmesso</strong> al di fuori del dispositivo, nemmeno in background</li>
-    <li>Backup Android disabilitato (<code>android:allowBackup="false"</code>)</li>
+    <li>Le impostazioni di sicurezza (hash del PIN, stato del blocco, tentativi sbagliati) e la chiave del database sono in <code>EncryptedSharedPreferences</code>, con cifratura AES256-GCM</li>
+    <li>Se il KeyStore non è disponibile, l'app non salva queste impostazioni, invece di salvarle in chiaro</li>
+    <li>Le impostazioni generali (§ 3.4) sono in un file <strong>non cifrato</strong> nella memoria privata dell'app. Le altre app non possono leggerlo. Non contiene movimenti. Può contenere, per poco tempo, i due importi del messaggio «Novità negli obiettivi»</li>
 </ul>
-
-<h3>6.6 Protezione export</h3>
+<h3>6.6 Nessuna connessione di rete e backup</h3>
 <ul>
-    <li>I file esportati sono temporaneamente memorizzati nella cache dell'app</li>
-    <li>La condivisione avviene tramite <code>FileProvider</code> con permessi granulari e temporanei</li>
+    <li>L'app <strong>non dispone del permesso INTERNET</strong>. Android impedisce all'app qualsiasi connessione di rete</li>
+    <li>Non c'è codice di rete (nessuna libreria HTTP, nessun client API)</li>
+    <li>Per questo <strong>nessun dato può essere trasmesso</strong> fuori dal dispositivo, nemmeno in background</li>
+    <li>Il backup automatico su Google è disattivato (<code>android:allowBackup="false"</code>)</li>
+    <li>Su alcuni telefoni con Android 12 o successivo, quando passi i dati a un telefono nuovo, il sistema può copiare comunque i file dell'app. Il database resta illeggibile: la sua chiave è legata al vecchio telefono e non viene copiata. Le impostazioni generali (§ 3.4), che non sono cifrate, possono invece passare al telefono nuovo</li>
 </ul>
-
+<h3>6.7 File esportati</h3>
+<ul>
+    <li>Quando esporti, l'app crea il file CSV o PDF in una cartella privata dell'app. Le altre app non possono leggerla</li>
+    <li>Il file contiene i movimenti del periodo e del conto che scegli, compresi quelli pianificati. Per i trasferimenti c'è anche il nome dell'altro conto (colonna «Altro conto»). Non contiene obiettivi né limiti di spesa</li>
+    <li>La condivisione passa dal sistema di Android (<code>FileProvider</code>): solo l'app che scegli può leggere quel file</li>
+    <li><strong>Il file non viene cancellato subito.</strong> Resta nella memoria dell'app finché Android non libera spazio, finché usi «Elimina movimenti, obiettivi e limiti», finché cancelli i dati o la cache dell'app dalle impostazioni di Android, o finché disinstalli l'app</li>
+    <li>Il file non è cifrato. La copia che hai condiviso non è più sotto il controllo dell'app</li>
+</ul>
 <hr>
-
 <h2>7. Conservazione dei Dati</h2>
-
 <h3>7.1 Durata della conservazione</h3>
-<p>I dati personali sono conservati sul dispositivo dell'utente per tutta la durata di utilizzo dell'app. Non esistono periodi di conservazione predeterminati in quanto i dati sono sotto il pieno controllo dell'utente.</p>
-
+<p>I dati restano sul tuo dispositivo finché usi l'app o finché li cancelli. Sono sotto il tuo pieno controllo. Alcuni dati hanno una durata propria:</p>
+<table>
+    <tr><th>Dato</th><th>Per quanto tempo resta</th></tr>
+    <tr><td>Copia dei vecchi versamenti agli obiettivi (§ 3.2)</td><td>Fino alla versione 1.4 (prevista), o finché usi «Elimina movimenti, obiettivi e limiti»</td></tr>
+    <tr><td>Importi del messaggio «Novità negli obiettivi»</td><td>Finché tocchi «Ho capito» o usi «Elimina movimenti, obiettivi e limiti»</td></tr>
+    <tr><td>File esportati (CSV o PDF)</td><td>Finché Android libera spazio o usi «Elimina movimenti, obiettivi e limiti»</td></tr>
+</table>
+<p>Disinstallando l'app o cancellandone i dati, si cancella tutto.</p>
 <h3>7.2 Cancellazione dei dati</h3>
-<p>L'utente può cancellare i propri dati in qualsiasi momento tramite:</p>
+<p>Puoi cancellare i tuoi dati in qualsiasi momento:</p>
 <ul>
-    <li><strong>Cancellazione selettiva</strong>: eliminazione di singole transazioni, categorie, budget o obiettivi dall'interno dell'app</li>
-    <li><strong>Cancellazione completa</strong>: disinstallazione dell'app, che comporta la rimozione di tutti i dati (database, preferenze, file di cache)</li>
-    <li><strong>Cancellazione dati app</strong>: tramite le impostazioni di Android (Impostazioni &gt; App &gt; Track My Budget &gt; Cancella dati)</li>
+    <li><strong>Un dato alla volta</strong>: un movimento, un conto senza movimenti, una categoria, un limite di spesa, un obiettivo.</li>
+    <li><strong>«Elimina movimenti, obiettivi e limiti»</strong> (Menu › Impostazioni, in fondo): cancella tutti i movimenti (anche quelli ricorrenti), gli obiettivi, i limiti di spesa, la copia dei vecchi versamenti agli obiettivi, i file esportati rimasti nell'app e gli importi del messaggio «Novità negli obiettivi». <strong>Restano i conti, le categorie e le impostazioni</strong> (compreso il PIN). Prima chiede conferma (§ 6.4). Non si può annullare.</li>
+    <li><strong>Cancellazione dei dati dell'app</strong>: Impostazioni di Android › App › Track My Budget › Spazio di archiviazione › Cancella dati. Cancella tutto.</li>
+    <li><strong>Disinstallazione</strong>: cancella tutto (database, impostazioni, file esportati rimasti nell'app).</li>
 </ul>
-
 <hr>
-
 <h2>8. Destinatari dei Dati</h2>
 <p>I dati personali <strong>non sono comunicati a terzi</strong>. In particolare:</p>
 <ul>
     <li>Non sono condivisi con piattaforme pubblicitarie</li>
     <li>Non sono trasmessi a servizi di analytics</li>
     <li>Non sono comunicati a partner commerciali</li>
-    <li>Non sono accessibili al Titolare (i dati risiedono solo sul dispositivo dell'utente)</li>
+    <li>Non sono accessibili al Titolare: i dati restano solo sul tuo dispositivo</li>
 </ul>
-<p><strong>Eccezione</strong>: quando l'utente utilizza la funzione di <strong>export</strong> (CSV/PDF), i dati esportati possono essere condivisi con app di terze parti (es. e-mail, cloud storage) attraverso il sistema di condivisione di Android. Questa condivisione avviene esclusivamente su iniziativa e scelta dell'utente.</p>
-
+<p><strong>Eccezione</strong>: quando usi <strong>«Esporta dati»</strong> (CSV o PDF), puoi mandare il file ad altre app (per esempio e-mail o archivio cloud) con la condivisione di Android. Lo fai solo tu, per tua scelta. Il file contiene i movimenti del periodo e del conto che hai scelto (§ 6.7).</p>
 <hr>
-
 <h2>9. Trasferimento di Dati Extra-UE</h2>
-<p>I dati personali <strong>non vengono trasferiti</strong> al di fuori dello Spazio Economico Europeo (SEE). Tutti i dati sono conservati esclusivamente sul dispositivo locale dell'utente.</p>
-
+<p>I dati personali <strong>non vengono trasferiti</strong> fuori dallo Spazio Economico Europeo (SEE). Tutti i dati restano solo sul tuo dispositivo.</p>
 <hr>
-
 <h2>10. Diritti dell'Interessato</h2>
-<p>Ai sensi degli artt. 15-22 del Regolamento UE 2016/679, l'utente ha diritto di:</p>
+<p>Ai sensi degli artt. 15-22 del Regolamento UE 2016/679, hai diritto di:</p>
 <table>
-    <thead>
-        <tr><th>Diritto</th><th>Articolo GDPR</th><th>Modalità di esercizio</th></tr>
-    </thead>
-    <tbody>
-        <tr><td><strong>Accesso</strong></td><td>Art. 15</td><td>I dati sono direttamente accessibili dall'utente nell'app. Per richieste formali, contattare il Titolare</td></tr>
-        <tr><td><strong>Rettifica</strong></td><td>Art. 16</td><td>L'utente può modificare i propri dati direttamente nell'app (modifica transazioni, categorie, budget, obiettivi)</td></tr>
-        <tr><td><strong>Cancellazione</strong> (diritto all'oblio)</td><td>Art. 17</td><td>L'utente può cancellare i dati dall'app o disinstallare l'app</td></tr>
-        <tr><td><strong>Limitazione del trattamento</strong></td><td>Art. 18</td><td>Contattare il Titolare</td></tr>
-        <tr><td><strong>Portabilità</strong></td><td>Art. 20</td><td>L'utente può esportare i propri dati in formato CSV o PDF tramite la funzione di export dell'app</td></tr>
-        <tr><td><strong>Opposizione</strong></td><td>Art. 21</td><td>Contattare il Titolare</td></tr>
-        <tr><td><strong>Revoca del consenso</strong></td><td>Art. 7(3)</td><td>L'utente può revocare il consenso alla biometria disattivandola nelle impostazioni dell'app</td></tr>
-    </tbody>
+    <tr><th>Diritto</th><th>Articolo GDPR</th><th>Come esercitarlo</th></tr>
+    <tr><td><strong>Accesso</strong></td><td>Art. 15</td><td>Vedi i tuoi dati nell'app. La copia dei vecchi versamenti agli obiettivi non si vede: contiene movimenti che avevi già prima dell'aggiornamento. Per richieste formali, contatta il Titolare</td></tr>
+    <tr><td><strong>Rettifica</strong></td><td>Art. 16</td><td>Modifichi i dati nell'app: movimenti, conti, categorie, limiti di spesa, obiettivi</td></tr>
+    <tr><td><strong>Cancellazione</strong> (diritto all'oblio)</td><td>Art. 17</td><td>Cancelli i dati nell'app o disinstalli l'app (§ 7.2)</td></tr>
+    <tr><td><strong>Limitazione del trattamento</strong></td><td>Art. 18</td><td>Contatta il Titolare</td></tr>
+    <tr><td><strong>Portabilità</strong></td><td>Art. 20</td><td>Esporti i movimenti in CSV o PDF con «Esporta dati». L'esportazione non comprende obiettivi, limiti di spesa né la copia dei vecchi versamenti</td></tr>
+    <tr><td><strong>Opposizione</strong></td><td>Art. 21</td><td>Contatta il Titolare. Il «Blocco PIN» lo puoi spegnere tu nelle Impostazioni</td></tr>
+    <tr><td><strong>Revoca del consenso</strong></td><td>Art. 7(3)</td><td>Spegni «Sblocco con l'impronta» in Menu › Impostazioni</td></tr>
 </table>
-
 <h3>10.1 Come esercitare i diritti</h3>
-<p>Per esercitare i propri diritti, l'utente può:</p>
+<p>Per esercitare i tuoi diritti puoi:</p>
 <ol>
-    <li>Utilizzare le funzionalità dell'app (accesso, modifica, cancellazione, export)</li>
-    <li>Contattare il Titolare all'indirizzo e-mail: <strong>trackmybudget@outlook.com</strong></li>
+    <li>Usare le funzioni dell'app (vedere, modificare, cancellare, esportare)</li>
+    <li>Scrivere al Titolare: <strong>trackmybudget@outlook.com</strong></li>
 </ol>
-<p>Il Titolare risponderà alle richieste entro <strong>30 giorni</strong> dal ricevimento, prorogabili di ulteriori 60 giorni in caso di complessità, previa comunicazione all'interessato.</p>
-
+<p>Il Titolare non può vedere né cambiare i dati sul tuo telefono. Per questo ti spiegherà come fare con le funzioni dell'app.</p>
+<p>Il Titolare risponde entro <strong>30 giorni</strong> dal ricevimento. Il termine può essere prorogato di altri 60 giorni se la richiesta è complessa: in quel caso te lo comunica prima.</p>
 <h3>10.2 Reclamo all'Autorità di Controllo</h3>
-<p>L'utente ha il diritto di proporre reclamo al <strong>Garante per la Protezione dei Dati Personali</strong>:</p>
+<p>Hai il diritto di proporre reclamo al <strong>Garante per la Protezione dei Dati Personali</strong>:</p>
 <ul>
     <li>Sito web: <a href="https://www.garanteprivacy.it">www.garanteprivacy.it</a></li>
     <li>E-mail: garante@gpdp.it</li>
     <li>PEC: protocollo@pec.gpdp.it</li>
     <li>Centralino: (+39) 06.696771</li>
 </ul>
-
 <hr>
-
 <h2>11. Dati di Minori</h2>
 <p>L'app "Track My Budget" non è specificamente destinata a minori di 14 anni. Se il Titolare venisse a conoscenza di aver raccolto dati di minori di 14 anni senza il consenso di un genitore o tutore, provvederà alla loro cancellazione.</p>
 <p>Ai sensi dell'art. 8 GDPR e dell'art. 2-quinquies del D.Lgs. 196/2003, per i minori di 14 anni il consenso deve essere prestato o autorizzato dal titolare della responsabilità genitoriale.</p>
-<p>Si osserva tuttavia che, nella versione attuale dell'app, tutti i dati risiedono esclusivamente sul dispositivo dell'utente e non sono accessibili al Titolare.</p>
-
+<p>Si osserva tuttavia che tutti i dati restano solo sul dispositivo e non sono accessibili al Titolare.</p>
 <hr>
-
 <h2>12. Cookie e Tecnologie di Tracciamento</h2>
-<p>L'app <strong>non utilizza cookie, web beacon, pixel di tracciamento</strong> o tecnologie similari. L'app non contiene WebView o componenti che caricano contenuti web.</p>
-
+<p>L'app <strong>non utilizza cookie, web beacon, pixel di tracciamento</strong> o tecnologie simili. L'app non contiene WebView o componenti che caricano contenuti web.</p>
 <hr>
-
-<h2>13. Modifiche alla Privacy Policy</h2>
-<p>Il Titolare si riserva il diritto di modificare la presente Informativa. Le modifiche saranno comunicate tramite:</p>
+<h2>13. Modifiche all'Informativa</h2>
+<p>Il Titolare può modificare questa Informativa, per esempio quando cambia il modo in cui l'app tratta i dati. In quel caso:</p>
 <ul>
-    <li>Aggiornamento dell'app con notifica di modifica</li>
-    <li>Pubblicazione della versione aggiornata all'interno dell'app</li>
+    <li>Aggiorna la data e la versione in cima al documento</li>
+    <li>Pubblica la nuova versione nell'app, in Menu › Impostazioni › «Informazioni e note legali», e alla pagina web dell'Informativa indicata nel Play Store</li>
+    <li>Scrive le novità importanti nelle note dell'aggiornamento sul Play Store</li>
 </ul>
-<p>La data dell'ultimo aggiornamento è sempre indicata in cima al documento. Si consiglia di consultare periodicamente la presente Informativa.</p>
-
+<p>Ti consigliamo di rileggere ogni tanto questa Informativa.</p>
 <hr>
-
 <h2>14. Contatti</h2>
-<p>Per qualsiasi domanda relativa alla presente Informativa o al trattamento dei dati personali:</p>
+<p>Per qualsiasi domanda su questa Informativa o sul trattamento dei dati personali:</p>
 <ul>
     <li><strong>E-mail</strong>: trackmybudget@outlook.com</li>
 </ul>
